@@ -24,7 +24,7 @@ if (process.argv.includes('--bundle')) {
   }
   zip('akiyy-design.zip',collect(join(root,skill),'akiyy-design/'))
   const md = file=>read(skill+'/'+file).trim().replace(/\[([^\]]+)\]\((?:references\/|\.\.\/assets\/)[^)]+\)/g,'$1')
-  const sections = ['SKILL.md','references/profiles.md','references/DESIGN.md','references/integration.md','references/verification.md','references/feedback.md']
+  const sections = ['SKILL.md','references/profiles.md','references/DESIGN.md','references/component-catalog.md','references/integration.md','references/verification.md','references/feedback.md']
   const body = sections.map(md).join('\n\n---\n\n').replace(/^---[\s\S]*?---\s*/,'')
   const colorRows = Object.entries(source.roles).map(([k,[a,b]])=>`| --ak-${k} | ${source.palette[a]} | ${source.palette[b]} |`)
   const project = [
