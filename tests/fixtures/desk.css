@@ -1,0 +1,120 @@
+.desk { --desk-edge: var(--ak-space-8); }
+.desk-head {
+  min-height: var(--ak-space-16);
+  display: flex;
+  gap: var(--ak-space-3);
+  align-items: center;
+  padding: var(--ak-space-2) var(--desk-edge);
+  background: var(--ak-surface);
+  border-bottom: var(--ak-stroke-thin) solid var(--ak-line);
+}
+#primary { display: flex; gap: var(--ak-space-2); margin-inline: var(--ak-space-8) auto; }
+#primary a {
+  color: var(--ak-muted);
+  font-weight: var(--ak-weight-semibold);
+  min-height: var(--ak-control-touch);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ak-space-2);
+  border-block-end: var(--ak-stroke-offset) solid transparent;
+  padding: 0 var(--ak-space-4);
+  text-decoration: none;
+}
+#primary a:hover { color: var(--ak-text); }
+#primary [aria-current] { color: var(--ak-accent-text); border-color: var(--ak-accent); }
+.workspace { display: grid; grid-template-columns: 12rem minmax(0,1fr); min-height: calc(100dvh - var(--ak-space-16) - var(--ak-stroke-thin)); }
+.rail {
+  background: var(--ak-surface);
+  padding: var(--ak-space-8) var(--ak-space-4);
+  border-right: var(--ak-stroke-thin) solid var(--ak-line);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ak-space-5);
+}
+.rail h2, .rail-note { color: var(--ak-muted); font-size: var(--ak-size-sm); padding-inline: var(--ak-space-3); }
+.rail-note { margin-top: auto; line-height: var(--ak-leading-prose); }
+#secondary { display: flex; flex-direction: column; gap: var(--ak-space-2); }
+#secondary a { min-height: var(--ak-control-touch); justify-content: flex-start; font-size: var(--ak-size-body); }
+#secondary a[aria-current] { box-shadow: inset var(--ak-stroke-offset) 0 0 currentColor; font-weight: var(--ak-weight-semibold); }
+.desk #main { padding: var(--ak-space-6) var(--desk-edge); max-width: 100%; min-width: 0; }
+.command-bar, .headline, .demo-actions, .result-header, .axis, .plot figcaption { display: flex; align-items: center; }
+.command-bar, .result-header, .axis, .plot figcaption { justify-content: space-between; }
+.command-bar { gap: var(--ak-space-3); flex-wrap: wrap; }
+.headline { gap: var(--ak-space-3); }
+.headline h1 { font-size: var(--ak-size-h3); }
+.demo-label, .axis, .plot figcaption, #unit-note, #record-count { font-size: var(--ak-size-xs); color: var(--ak-muted); }
+.demo-actions { gap: var(--ak-space-5); }
+#update { width: 8.5rem; white-space: nowrap; }
+#status { color: var(--ak-muted); font-size: var(--ak-size-sm); min-height: var(--ak-space-8); margin-top: var(--ak-space-2); }
+#status[data-tone="error"] { color: var(--ak-danger); }
+.summary, .result-panel {
+  border-radius: var(--ak-panel-radius);
+  background: var(--ak-surface);
+  border: var(--ak-stroke-thin) solid var(--ak-line);
+}
+.summary {
+  display: grid;
+  grid-template-columns: minmax(14rem, 30%) 1fr;
+  gap: var(--ak-space-8);
+  align-items: center;
+  padding: var(--ak-space-5) var(--ak-space-6);
+}
+.metric h2 { font-size: var(--ak-size-sm); color: var(--ak-muted); }
+#metric-value { font-size: var(--ak-size-h2); font-weight: var(--ak-weight-semibold); line-height: var(--ak-leading-heading); margin-block: var(--ak-space-2); }
+#metric-change, .up { color: var(--ak-success); }
+#metric-change { font-size: var(--ak-size-sm); font-variant-numeric: tabular-nums; }
+.down { color: var(--ak-danger); }
+#unit-note { margin-top: var(--ak-space-3); }
+.plot { display: grid; min-width: 0; gap: var(--ak-space-1); }
+.plot svg { color: var(--ak-chart-1); display: block; width: 100%; height: 6rem; }
+.axis { font-variant-numeric: tabular-nums; }
+.result-panel { margin-top: var(--ak-space-5); }
+.result-header { padding: var(--ak-space-4) var(--ak-space-5); }
+.result-header h2 { font-size: var(--ak-size-body); }
+#quotes { table-layout: fixed; min-width: 39rem; }
+#quotes col:nth-child(1) { width: 23%; }
+#quotes col:nth-child(2) { width: 22%; }
+#quotes col:nth-child(5) { width: 16%; }
+#quotes :is(td,th) { white-space: nowrap; }
+#quotes tbody tr:last-child > * { border: 0; }
+#results { padding-bottom: var(--ak-space-1); border-radius: 0 0 var(--ak-panel-radius) var(--ak-panel-radius); }
+.how { font-size: var(--ak-size-sm); color: var(--ak-muted); margin-top: var(--ak-space-3); }
+.how summary { padding-block: var(--ak-space-3); }
+.how ol { padding-left: var(--ak-space-5); line-height: var(--ak-leading-prose); }
+@media (max-width: 1199px) {
+  .desk { --desk-edge: var(--ak-space-6); }
+  .workspace { grid-template-columns: 10rem minmax(0, 1fr); }
+  #secondary a { padding-inline: var(--ak-space-2); }
+}
+@media (max-width: 959px) {
+  .workspace { display: block; }
+  .rail { padding: 0 var(--desk-edge); border: 0; border-bottom: var(--ak-stroke-thin) solid var(--ak-line); }
+  .rail :is(h2, .rail-note) { display: none; }
+  #secondary { flex-flow: row wrap; gap: var(--ak-space-1); }
+  #secondary a { border-radius: 0; }
+  #secondary a[aria-current] { box-shadow: inset 0 calc(-1 * var(--ak-stroke-focus)) 0 currentColor; }
+  #primary { margin-inline-start: var(--ak-space-2); }
+  .desk-badge { display: none; }
+}
+@media (max-width: 699px) {
+  .desk { --desk-edge: var(--ak-space-4); }
+  .desk-head { flex-wrap: wrap; gap: var(--ak-space-2); padding-block-end: 0; }
+  .desk-head .brand { margin-right: auto; }
+  .desk-head > a.ak-button { padding-inline: var(--ak-space-2); }
+  .back-label { display: none; }
+  #primary { width: 100%; order: 5; margin: 0; }
+  .desk #main { padding-block: var(--ak-space-4); }
+  .demo-actions { justify-content: space-between; flex: 1 0 100%; gap: var(--ak-space-1); flex-wrap: wrap; }
+  .summary { grid-template-columns: minmax(0,1fr); gap: var(--ak-space-4); padding: var(--ak-space-4); }
+  #unit-note { margin-top: var(--ak-space-1); }
+  #secondary a { font-size: var(--ak-size-sm); }
+  .plot svg { height: 5rem; }
+}
+@media (max-height: 700px) and (min-width: 960px) {
+  .desk #main { padding-block: var(--ak-space-4); }
+  .summary { padding-block: var(--ak-space-3); }
+  .plot svg { height: 4rem; }
+  .result-panel { margin-top: var(--ak-space-3); }
+  .result-header { padding-block: var(--ak-space-3); }
+  #quotes { --ak-row-height: var(--ak-control-default); }
+}

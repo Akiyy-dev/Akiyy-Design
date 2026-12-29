@@ -1,0 +1,7 @@
+---
+description: 设计、修改或评审前端界面时使用秋序规范和实际视觉验收
+globs: "**/*.{html,css,scss,less,vue,astro,svelte,jsx,tsx,swift,kt,dart}"
+alwaysApply: false
+---
+
+仅在涉及界面、交互、主题或响应式布局时，先读项目的 DESIGN.md、design/feedback.json（存在时）及 .agents/skills/akiyy-design/SKILL.md。已有产品沿用本地品牌和组件，未定方向的新设计先做基于场景的样稿。用可用工具实际渲染、截图、查看图像、操作关键路径、修复并复测。输出证据及未测限制。只评审时不改动目标代码。

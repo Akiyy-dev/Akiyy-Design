@@ -1,0 +1,209 @@
+/* Akiyy Design | load tokens/akiyy.css first. No global reset. */
+:is(.ak-button, .ak-field, .ak-label, .ak-switch, .ak-tab, .ak-tag, .ak-table, .ak-dialog, .ak-note) {
+  box-sizing: border-box;
+  font: var(--ak-weight-regular) var(--ak-size-sm)/var(--ak-leading-compact) var(--ak-font-sans);
+  color: var(--ak-text);
+}
+:where(.ak-button, .ak-field, .ak-switch, .ak-tab, .ak-table a, .ak-scroll):focus-visible {
+  outline: var(--ak-stroke-focus) solid var(--ak-focus);
+  outline-offset: var(--ak-stroke-offset);
+}
+.ak-button, .ak-tab {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--ak-button-gap);
+  min-inline-size: var(--ak-button-height);
+  min-block-size: var(--ak-button-height);
+  padding: var(--ak-space-1) var(--ak-space-4);
+  border-radius: var(--ak-button-radius);
+  border: var(--ak-stroke-thin) solid transparent;
+  background: var(--ak-button-bg);
+  color: var(--ak-button-text);
+  font-weight: var(--ak-weight-semibold);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--ak-duration-fast) var(--ak-ease-out),
+              border-color var(--ak-duration-fast) var(--ak-ease-out),
+              color var(--ak-duration-fast) var(--ak-ease-out);
+}
+.ak-button svg, .ak-tab svg { flex-shrink: 0; }
+.ak-button.ak-secondary {
+  --ak-button-bg: var(--ak-surface);
+  --ak-button-text: var(--ak-text);
+  --ak-button-hover: var(--ak-subtle);
+  border-color: var(--ak-line);
+}
+.ak-button.ak-ghost, .ak-tab {
+  --ak-button-bg: transparent;
+  --ak-button-text: var(--ak-text);
+  --ak-button-hover: var(--ak-subtle);
+  background: var(--ak-button-bg);
+  color: var(--ak-button-text);
+}
+.ak-button.ak-accent {
+  --ak-button-bg: var(--ak-accent);
+  --ak-button-hover: var(--ak-accent-hover);
+  --ak-button-text: var(--ak-on-accent);
+}
+.ak-button.ak-danger {
+  --ak-button-bg: var(--ak-danger-bg);
+  --ak-button-hover: var(--ak-surface);
+  --ak-button-text: var(--ak-danger);
+  border-color: var(--ak-danger);
+}
+.ak-button.ak-icon { padding-inline: var(--ak-space-1); }
+.ak-button.ak-action {
+  min-block-size: max(var(--ak-control-action), var(--ak-button-height));
+  min-inline-size: max(var(--ak-control-action), var(--ak-button-height));
+  padding-inline: var(--ak-space-5);
+}
+@media (hover: hover) {
+  :is(.ak-button,.ak-tab):hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+    background-color: var(--ak-button-hover);
+  }
+}
+:is(.ak-button,.ak-tab):active:not(:disabled,[aria-disabled="true"]) {
+  box-shadow: inset 0 0 0 var(--ak-stroke-focus) currentColor;
+}
+:is(.ak-button,.ak-field,.ak-tab):is(:disabled,[aria-disabled="true"]):not([aria-busy="true"]) {
+  color: var(--ak-muted);
+  background: var(--ak-subtle);
+  border-color: var(--ak-line);
+  cursor: not-allowed;
+  opacity: 1;
+}
+.ak-button[aria-busy="true"] { cursor: progress; }
+.ak-button[aria-busy="true"] svg { animation: ak-rotate calc(var(--ak-duration-normal) * 4) linear infinite; }
+@keyframes ak-rotate { to { transform: rotate(1turn); } }
+.ak-label { display: block; font-weight: var(--ak-weight-medium); margin-block-end: var(--ak-space-2); }
+.ak-field {
+  display: block;
+  width: 100%;
+  min-height: var(--ak-button-height);
+  border: var(--ak-stroke-thin) solid var(--ak-field-border);
+  background: var(--ak-field-bg);
+  padding: var(--ak-space-2) var(--ak-space-3);
+  border-radius: var(--ak-field-radius);
+}
+.ak-field::placeholder { color: var(--ak-muted); opacity: 1; }
+.ak-field:hover { border-color: var(--ak-muted); }
+.ak-field[aria-invalid="true"] { border-color: var(--ak-danger); }
+.ak-field:focus-visible { border-color: var(--ak-focus); }
+.ak-help { color: var(--ak-muted); font-size: var(--ak-size-sm); margin-block: var(--ak-space-1) 0; }
+.ak-error { color: var(--ak-danger); }
+.ak-switch {
+  appearance: none;
+  cursor: pointer;
+  position: relative;
+  width: max(var(--ak-control-action), var(--ak-button-height));
+  min-height: var(--ak-button-height);
+  display: inline-grid;
+  place-content: center;
+  flex-shrink: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: var(--ak-radius-sm);
+}
+.ak-switch::before, .ak-switch::after {
+  content: "";
+  box-sizing: border-box;
+  display: block;
+  grid-area: 1/1;
+  border-radius: var(--ak-radius-full);
+}
+.ak-switch::before {
+  height: var(--ak-icon-lg);
+  width: var(--ak-control-default);
+  background: var(--ak-muted);
+}
+.ak-switch::after {
+  align-self: center;
+  margin-inline: var(--ak-space-1);
+  width: var(--ak-icon-sm);
+  height: var(--ak-icon-sm);
+  background: var(--ak-surface);
+  transition: transform var(--ak-duration-normal) var(--ak-ease-out);
+}
+.ak-switch[aria-checked="true"]::before { background: var(--ak-accent); }
+.ak-switch[aria-checked="true"]::after { background: var(--ak-on-accent); transform: translateX(var(--ak-icon-sm)); }
+.ak-switch:dir(rtl)[aria-checked="true"]::after { transform: translateX(calc(-1 * var(--ak-icon-sm))); }
+.ak-switch:disabled { cursor: not-allowed; }
+.ak-switch:disabled::before { background: var(--ak-field-line); }
+.ak-tab { border-radius: var(--ak-radius-xs); font-weight: var(--ak-weight-medium); }
+.ak-tab:is([aria-selected="true"],[aria-current]) {
+  --ak-button-bg: var(--ak-accent-soft);
+  --ak-button-hover: var(--ak-accent-soft);
+  --ak-button-text: var(--ak-accent-text);
+  box-shadow: inset 0 calc(-1 * var(--ak-stroke-focus)) 0 currentColor;
+}
+.ak-tag, .ak-note {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ak-space-1);
+  padding: var(--ak-space-1) var(--ak-space-2);
+  font-size: var(--ak-size-xs);
+  font-weight: var(--ak-weight-medium);
+  background: var(--ak-subtle);
+  color: var(--ak-muted);
+  border-radius: var(--ak-radius-xs);
+}
+.ak-note {
+  display: flex;
+  font-size: var(--ak-size-sm);
+  line-height: var(--ak-leading-body);
+  border-radius: var(--ak-radius-sm);
+  padding: var(--ak-space-3) var(--ak-space-4);
+  gap: var(--ak-space-2);
+}
+:is(.ak-tag,.ak-note)[data-tone="success"] { background: var(--ak-success-bg); color: var(--ak-success); }
+:is(.ak-tag,.ak-note)[data-tone="warning"] { background: var(--ak-warning-bg); color: var(--ak-warning); }
+:is(.ak-tag,.ak-note)[data-tone="danger"] { background: var(--ak-danger-bg); color: var(--ak-danger); }
+:is(.ak-tag,.ak-note)[data-tone="info"] { background: var(--ak-info-bg); color: var(--ak-info); }
+.ak-scroll { max-width: 100%; overflow-x: auto; }
+.ak-table { border-collapse: collapse; width: 100%; text-align: left; line-height: var(--ak-leading-body); }
+.ak-table th, .ak-table td {
+  box-sizing: border-box;
+  padding: var(--ak-space-2) var(--ak-space-4);
+  height: var(--ak-row-height);
+  border-bottom: var(--ak-stroke-thin) solid var(--ak-line);
+  vertical-align: middle;
+}
+.ak-table th { font-weight: var(--ak-weight-semibold); text-align: start; }
+.ak-table thead th { background: var(--ak-subtle); color: var(--ak-muted); }
+.ak-table .ak-num { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ak-table tbody tr:hover { background: var(--ak-subtle); }
+.ak-dialog {
+  background: var(--ak-surface);
+  color: var(--ak-text);
+  padding: var(--ak-space-6);
+  border-radius: var(--ak-panel-radius);
+  border: var(--ak-stroke-thin) solid var(--ak-line);
+  box-shadow: var(--ak-shadow-overlay);
+  width: min(30rem, 100% - var(--ak-space-8));
+  max-height: calc(100dvh - var(--ak-space-8));
+  overflow: auto;
+}
+.ak-dialog::backdrop { background-color: color-mix(in srgb, var(--ak-overlay) 42%, transparent); }
+.ak-skeleton {
+  display: inline-block;
+  border-radius: var(--ak-radius-xs);
+  height: 1em;
+  width: 100%;
+  vertical-align: middle;
+  background: var(--ak-hover);
+}
+@media (pointer: coarse) {
+  .ak-field { font-size: var(--ak-size-body); }
+  .ak-switch, .ak-button, .ak-tab { min-width: var(--ak-control-touch); min-height: var(--ak-control-touch); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ak-button[aria-busy="true"] svg { animation: none; }
+}
+@media (forced-colors: active) {
+  .ak-switch::before { border: var(--ak-stroke-thin) solid ButtonText; }
+  .ak-switch::after { background: ButtonText; forced-color-adjust: none; }
+  .ak-tab:is([aria-selected="true"], [aria-current]) { border-color: Highlight; }
+}

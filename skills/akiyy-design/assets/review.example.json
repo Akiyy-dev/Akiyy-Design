@@ -1,0 +1,19 @@
+{
+  "viewports": [
+    { "id": "desktop", "width": 1440, "height": 900, "theme": "light" },
+    { "id": "window", "width": 1024, "height": 640, "theme": "dark" },
+    { "id": "mobile", "width": 390, "height": 844, "theme": "light", "touch": true },
+    { "id": "minimum", "width": 320, "height": 640, "theme": "dark", "touch": true, "reducedMotion": true }
+  ],
+  "pages": [
+    {
+      "id": "entry",
+      "path": "",
+      "ready": "main",
+      "expect": [{ "selector": "h1", "count": 1 }],
+      "steps": [
+        { "id": "tab", "action": "press", "value": "Tab", "expect": [{ "selector": ":focus-visible" }] }
+      ]
+    }
+  ]
+}

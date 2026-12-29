@@ -1,0 +1,57 @@
+* { box-sizing: border-box; }
+:root { background: var(--ak-bg); color: var(--ak-text); font-family: var(--ak-font-sans); line-height: var(--ak-leading-body); font-synthesis: none; }
+body, h1, h2, h3, h4, p, figure, pre, ol, ul { margin: 0; }
+body { min-height: 100dvh; -webkit-font-smoothing: antialiased; }
+input, button, select, textarea { font: inherit; color: inherit; }
+button, summary { cursor: pointer; }
+button { border: 0; background: transparent; padding: 0; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: var(--ak-stroke-thin); }
+img { display: block; max-width: 100%; }
+svg, [data-icon] { flex: none; vertical-align: middle; }
+[data-icon] { display: inline-flex; align-items: center; }
+h1, h2, h3, h4 { line-height: var(--ak-leading-heading); font-weight: var(--ak-weight-semibold); text-wrap: balance; }
+h1 { font-size: var(--ak-size-h1); }
+h2 { font-size: var(--ak-size-h2); }
+h3 { font-size: var(--ak-size-h4); }
+:focus-visible { outline: var(--ak-stroke-focus) solid var(--ak-focus); outline-offset: var(--ak-stroke-offset); }
+main:focus { outline: none; }
+[hidden] { display: none !important; }
+.sr-only, .skip-link:not(:focus) {
+  position: absolute;
+  width: var(--ak-stroke-thin);
+  height: var(--ak-stroke-thin);
+  margin: 0;
+  padding: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.skip-link:focus {
+  position: fixed;
+  z-index: 10;
+  left: var(--ak-space-4);
+  top: var(--ak-space-4);
+  color: var(--ak-on-solid);
+  background: var(--ak-solid);
+  padding: var(--ak-space-3) var(--ak-space-5);
+  border-radius: var(--ak-radius-sm);
+}
+.brand {
+  display: inline-flex;
+  gap: var(--ak-space-2);
+  align-items: center;
+  text-decoration: none;
+  font: var(--ak-weight-bold) var(--ak-size-h4)/1 var(--ak-font-display);
+  letter-spacing: -.045em;
+  min-block-size: var(--ak-control-action);
+  white-space: nowrap;
+}
+.numeric { font-variant-numeric: tabular-nums; }
+code, pre, kbd { font-family: var(--ak-font-mono); }
+.switch-pair { display: flex; align-items: center; gap: var(--ak-space-2); font-size: var(--ak-size-sm); }
+@media (pointer: coarse) {
+  .brand { min-block-size: var(--ak-control-touch); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

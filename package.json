@@ -1,0 +1,29 @@
+{
+  "name": "akiyy-design",
+  "version": "0.1.0",
+  "private": true,
+  "description": "秋序工作室的跨项目设计规范、组件样本及浏览器验收工具",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "tokens": "node scripts/build.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/lint.mjs && node --test tests/*.test.mjs",
+    "audit:ui": "node scripts/demo.mjs",
+    "review": "node skills/akiyy-design/scripts/visual.mjs",
+    "test:faults": "node tests/faults.mjs",
+    "verify": "npm run build && npm run check && npm run audit:ui && npm run test:faults",
+    "install:design": "node scripts/install.mjs",
+    "bundle": "node scripts/build.mjs --bundle"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "fflate": "0.8.4",
+    "pixelmatch": "8.0.0",
+    "playwright": "1.66.1",
+    "pngjs": "7.0.0",
+    "postcss": "8.5.35"
+  }
+}
