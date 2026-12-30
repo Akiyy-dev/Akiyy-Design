@@ -1,6 +1,6 @@
 {
   "name": "akiyy-design",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "秋序工作室的跨项目设计规范、组件样本及浏览器验收工具",
   "type": "module",
